@@ -1,0 +1,112 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 3 (Pastel & Soft) + Storybook Editorial",
+  "design_philosophy": "A dreamy, celebration-focused, storybook aesthetic. We move away from generic AI-slop by using an elegant serif + clean sans-serif typography pairing, soft pastel colors (blush, mint, warm cream), and generous white space. We use an asymmetric bento grid for the invitation details to make it feel like a modern, editorial chapter book.",
+  "typography": {
+    "fonts": [
+      {
+        "name": "Cormorant Garamond",
+        "type": "serif",
+        "usage": "H1, H2, Primary Titles (e.g., Baby's Name, Event Details)"
+      },
+      {
+        "name": "Outfit",
+        "type": "sans-serif",
+        "usage": "Body text, small labels, countdown digits"
+      },
+      {
+        "name": "Caveat",
+        "type": "script",
+        "usage": "Playful overlines, decorative accents (e.g., 'Turning One!', 'Join us for')"
+      }
+    ],
+    "rules": [
+      "No Inter or generic sans fonts for headings.",
+      "Use tracking-tight for large headings.",
+      "Use playful script fonts sparingly for emotional accents.",
+      "Ensure heading scale is fluid but does not exceed text-6xl for the hero H1."
+    ]
+  },
+  "colors": {
+    "background": {
+      "base": "#FFFDF7",
+      "surface_1": "#FDF3E3",
+      "surface_2": "#E8F0E4"
+    },
+    "accents": {
+      "primary": "#F7D4D4",
+      "secondary": "#D4E4F7",
+      "tertiary": "#E2F0CB"
+    },
+    "text": {
+      "primary": "#2D3748",
+      "secondary": "#4A5568",
+      "muted": "#718096"
+    }
+  },
+  "spacing_and_layout": {
+    "grid_strategy": "Tetris/Bento style for the event details. Asymmetric widths and heights for cards.",
+    "border_radius": "Use rounded-3xl or rounded-full for cards and images to maintain the soft baby aesthetic.",
+    "spacing": "Generous spacing. p-8, p-12 for containers. gap-8 between bento items.",
+    "shadows": "Minimal. Avoid heavy drop shadows. Prefer subtle border-colors (e.g., border-pink-100) or very soft diffuse shadows (shadow-sm)."
+  },
+  "motion_and_interactions": {
+    "animations": "Soft fade-in and float-up (framer-motion) for elements as they enter the viewport.",
+    "confetti": "Mandatory. Use react-confetti or canvas-confetti on page load, and trigger again on 'Add to Calendar' click.",
+    "hover_states": "Buttons should slightly lift (-translate-y-1) and darken slightly on hover. Text must remain accessible."
+  },
+  "media_urls": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f529754a-54da-408d-9c3b-2d5d41d88072/images/9c977163d99cde78aa6c5ab9c0425549ac3e1e8548d5dce49ffc36af378ce89e.png",
+      "description": "Dreamy pastel watercolor background for the hero section."
+    },
+    "gallery_1": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f529754a-54da-408d-9c3b-2d5d41d88072/images/4008a87166652b28cc0120a8b8d999ca3ad8a8eb73938a1bee21b0597915bedd.png",
+      "description": "Wooden ONE blocks placeholder photo."
+    },
+    "gallery_2": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f529754a-54da-408d-9c3b-2d5d41d88072/images/3fb2b1648b74a3b371770f4bad042a60196b2c780535455be15afdb36735bdb6.png",
+      "description": "Cake smash placeholder photo."
+    },
+    "gallery_3": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f529754a-54da-408d-9c3b-2d5d41d88072/images/296201b7a317f8be0fbf68150cb3f8fa1d5b6bdadf0a4fe671064b88dc3f2c5f.png",
+      "description": "Vintage teddy bear placeholder photo."
+    },
+    "celebration_decor": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f529754a-54da-408d-9c3b-2d5d41d88072/images/0f697942c5b86446b9d764e03bb2508bcb3072676d77e966ad47eceb406bf50b.png",
+      "description": "Pastel balloons to be used for additional sections like RSVP/Venue."
+    }
+  },
+  "components_and_sections": [
+    {
+      "name": "Hero Section",
+      "details": "Full screen or min-h-[80vh]. Use the hero_background with a bg-white/40 overlay for text readability. H1 is 'Hanna Angelina Ashik'. Include a playful script overline 'Turning One!'. The layout should be centered but deeply elegant, like a storybook cover."
+    },
+    {
+      "name": "Countdown Timer",
+      "details": "A clean, horizontal countdown widget targeting May 22, 2026. Use large Serif numbers and small Sans-serif labels (Days, Hours, Minutes, Seconds). Add a subtle glassmorphism effect (backdrop-blur-md) if placed over a background."
+    },
+    {
+      "name": "Event Details Bento",
+      "details": "A responsive bento grid (1 col mobile, 3 cols desktop). Cards should contain: 1. Date (Friday, 22 May 2026), 2. Time (5 PM to 9 PM, Cake Cutting at 6 PM), 3. 'Add to Calendar' CTA button."
+    },
+    {
+      "name": "Venue & Map Card",
+      "details": "A large card or section detailing 'Spicy Kitchen, Marathakara'. Must embed the Google Maps iframe using the provided link. Ensure iframe is responsive."
+    },
+    {
+      "name": "Photo Gallery (Placeholders)",
+      "details": "A 3-column asymmetric grid or masonry layout showcasing gallery_1, gallery_2, and gallery_3. Add a caption like 'More sweet moments to come...' since the user will add real photos later."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Build the UI entirely in HTML and Tailwind CSS via React components.",
+    "Ensure all interactive elements (buttons, links, countdowns, cards) have role-based data-testid attributes (e.g., data-testid='add-to-calendar-button').",
+    "Install lucide-react for elegant icons (map pin, calendar, clock).",
+    "Install framer-motion for all scroll and entrance animations.",
+    "Install canvas-confetti or react-confetti for the celebratory effect on load and CTA clicks.",
+    "Create Google Fonts link in index.html for Cormorant Garamond, Outfit, and Caveat.",
+    "The hero section text must meet contrast requirements over the background image. Use gradient overlays or text-shadows if needed.",
+    "Use Javascript to actually calculate the countdown to May 22, 2026."
+  ]
+}
